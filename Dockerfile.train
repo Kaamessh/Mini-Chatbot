@@ -1,0 +1,17 @@
+# Dockerfile.train
+FROM pytorch/pytorch:2.1.0-cuda11.8-cudnn8-runtime
+
+WORKDIR /workspace
+
+RUN apt-get update && apt-get install -y git gcc && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt /workspace/requirements.txt
+RUN pip install --no-cache-dir -r /workspace/requirements.txt
+
+COPY train_qlora.py /workspace/train_qlora.py
+
+RUN mkdir -p /workspace/data /workspace/lora_output
+VOLUME /workspace/data
+VOLUME /workspace/lora_output
+
+CMD ["/bin/bash"]

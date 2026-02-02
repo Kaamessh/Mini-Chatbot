@@ -1,0 +1,13 @@
+# Dockerfile.serve
+FROM pytorch/pytorch:2.1.0-cuda11.8-cudnn8-runtime
+
+WORKDIR /workspace
+
+COPY requirements.txt /workspace/requirements.txt
+RUN pip install --no-cache-dir -r /workspace/requirements.txt
+
+COPY serve_gradio.py /workspace/serve_gradio.py
+
+VOLUME /workspace/lora_output
+EXPOSE 7860
+CMD ["python", "serve_gradio.py"]

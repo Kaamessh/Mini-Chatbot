@@ -1,0 +1,39 @@
+.venv/
+env/
+venv/
+**/venv/
+backend/.venv/
+__pycache__/
+.gradio/
+.vscode/
+*.log
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python cache
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Model and training outputs
+lora_output/
+merged_redpajama/
+merged_fp32_offload/
+load_output/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
+*.tflite
+
+# Data files (keep small samples only)
+data/*.jsonl
+
+# OS files
+.DS_Store
+Thumbs.db

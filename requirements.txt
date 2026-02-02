@@ -1,0 +1,9 @@
+transformers>=4.35.0
+datasets
+accelerate>=0.20.3
+peft
+bitsandbytes
+torch>=2.0
+safetensors
+tqdm
+gradio
